@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  server:
+    image: tgsturrock/server:latest
+    container_name: serveur
+    ports:
+      - "8080:80"
+    volumes:
+      - server-volume:/server_data
+    networks:
+      - client-server-network
+
+  client1:
+    image: tgsturrock/client:latest
+    container_name: client1
+    depends_on:
+      - server
+    networks:
+      - client-server-network
+
+  client2:
+    image: tgsturrock/client:latest
+    container_name: client2
+    depends_on:
+      - server
+    networks:
+      - client-server-network
+
+  client3:
+    image: tgsturrock/client:latest
+    container_name: client3
+    depends_on:
+      - server
+    networks:
+      - client-server-network
+
+networks:
+  client-server-network:
+    driver: bridge
+
+volumes:
+  server-volume:
+    driver: local

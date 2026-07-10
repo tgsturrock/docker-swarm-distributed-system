@@ -1,0 +1,10 @@
+# Logs
+logs/
+
+# Docker
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
